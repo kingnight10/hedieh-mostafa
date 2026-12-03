@@ -67,6 +67,8 @@ box-shadow:0 18px 60px #000b;transform:scale(.97);transition:transform 1s ease}
 .gallery-screen{position:fixed;inset:0;z-index:4;display:grid;place-items:center;overflow:hidden;
 padding:24px 14px;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s ease}
 .gallery-screen.visible{opacity:1;visibility:visible}
+.gallery-close{position:absolute;top:16px;right:16px;z-index:5;width:48px;height:48px;display:grid;place-items:center;border:1px solid #e2ba65cc;border-radius:50%;background:#071a32dd;color:#ffe5a2;font-size:32px;line-height:1;box-shadow:0 6px 18px #0008;transition:background .2s ease,transform .2s ease}
+.gallery-close:hover{background:#a8792f;transform:scale(1.07)}
 .gallery-screen::before{content:'';position:absolute;inset:-28px;z-index:0;
 background:url("pic/4.png") center/cover no-repeat;filter:blur(20px);transform:scale(1.08);opacity:.58}
 .gallery-screen::after{content:'';position:absolute;inset:0;z-index:1;
@@ -160,7 +162,8 @@ body{background:#fff!important;color:#111}
   </div>
 </section>
 
-<section class="gallery-screen visible" id="gallery-screen" aria-hidden="false" aria-label="گالری تصاویر">
+<section class="gallery-screen hidden" id="gallery-screen" aria-hidden="true" aria-label="گالری تصاویر">
+  <button class="gallery-close" id="gallery-close" type="button" aria-label="بستن گالری و بازگشت به ابتدا">×</button>
   <div class="gallery-shell">
     <div class="gallery-stage" aria-label="سه تصویر محو؛ تصویر وسط بزرگ‌تر است">
       <div class="gallery-ring" id="gallery-ring">
@@ -289,6 +292,25 @@ body{background:#fff!important;color:#111}
     });
   });
   $('lightbox-close').addEventListener('click', closeLightbox);
+  $('gallery-close').addEventListener('click', function () {
+    closeLightbox();
+    var gallery = $('gallery-screen');
+    gallery.classList.remove('visible');
+    gallery.classList.add('hidden');
+    gallery.setAttribute('aria-hidden', 'true');
+    var preview = $('invitation-preview');
+    preview.classList.remove('show');
+    preview.classList.add('hidden');
+    preview.setAttribute('aria-hidden', 'true');
+    var heart = $('heart-notice');
+    heart.classList.remove('hidden');
+    var envelope = $('envelope');
+    envelope.classList.add('waiting');
+    envelope.classList.remove('reveal', 'open');
+    galleryCenter = 1;
+    layoutGallery();
+    heart.focus({ preventScroll: true });
+  });
   lightbox.addEventListener('click', function (event) {
     if (event.target === lightbox) closeLightbox();
   });
