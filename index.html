@@ -126,6 +126,21 @@ body{background:#fff!important;color:#111}
 </style>
 </head>
 <body>
+  <audio id="background-music" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const music = document.getElementById('background-music');
+
+  // تلاش برای پخش هنگام ورود به سایت
+  music.play().catch(function () {
+    // اگر مرورگر اجازه نداد، با اولین لمس یا کلیک پخش شود
+    document.addEventListener('click', function startMusic() {
+      music.play().catch(function () {});
+    }, { once: true });
+  });
+</script>
   <!-- صفحه لودینگ -->
 <div id="page-loader">
   <div class="loader-content">
