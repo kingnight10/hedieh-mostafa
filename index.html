@@ -175,9 +175,43 @@ body{background:#fff!important;color:#111}
 </style>
 
 <script>
-  setTimeout(function () {
-    document.getElementById('page-loader').classList.add('is-hidden');
-  }, 2000);
+  // تصاویر پاکت را قبل از بستن لودینگ بارگذاری می‌کند
+  const envelopeImages = ['panel.png', 'flap.png', 'seal.png'];
+
+  // حداقل زمان نمایش لودینگ: ۲ ثانیه
+  const minimumWait = new Promise(resolve => {
+    setTimeout(resolve, 2000);
+  });
+
+  const imagesReady = Promise.all(
+    envelopeImages.map(src => new Promise((resolve, reject) => {
+      const image = new Image();
+
+      image.onload = () => {
+        if (image.decode) {
+          image.decode().then(resolve, resolve);
+        } else {
+          resolve();
+        }
+      };
+
+      image.onerror = () => reject(new Error(src));
+      image.src = src;
+    }))
+  );
+
+  // بعد از گذشت ۲ ثانیه و آماده‌شدن تصاویر، لودینگ بسته می‌شود
+  Promise.all([minimumWait, imagesReady])
+    .then(() => {
+      document.getElementById('page-loader').classList.add('is-hidden');
+    })
+    .catch(error => {
+      document.querySelector('#page-loader p').textContent =
+        'تصویر ' + error.message +
+        ' بارگذاری نشد؛ مسیر فایل را بررسی و صفحه را تازه‌سازی کنید.';
+
+      document.querySelector('.loader-ring').style.display = 'none';
+    });
 </script>
 <div class="backdrop"></div>
 <div class="petals" aria-hidden="true" id="petals"></div>
