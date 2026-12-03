@@ -46,12 +46,11 @@ text-shadow:0 2px 9px #400819,0 0 16px #40081988;pointer-events:none}
 perspective:1400px;filter:drop-shadow(0 22px 34px #000a);cursor:pointer}
 .envelope-wrap.waiting{display:none}
 .envelope-wrap.reveal{animation:appear .7s ease both}
-.envelope-body{position:absolute;inset:0;background:url('pic/Ornate%20Sapphire%20Blue%20Golden%20Floral%20Panel.png') center/100% 100% no-repeat;z-index:3}
-.flap{position:absolute;inset:0;background:url('pic/Gilded%20Klimt-Inspired%20Floral%20Envelope%20Flap.png') center top/100% 100% no-repeat;
-transform-origin:top;transition:transform 1s ease,opacity .45s .55s;z-index:4;backface-visibility:hidden}
-.seal{position:absolute;z-index:5;width:16%;aspect-ratio:1;left:42%;top:46%;
-background:url('pic/Ornate%20Golden%20Wedding%20Seal.png') center/contain no-repeat;filter:drop-shadow(0 6px 8px #000a);
-transition:transform .3s,opacity .4s}
+.envelope-body{position:absolute;inset:0;z-index:3;background:url('panel.png') center/100% 100% no-repeat}
+.flap{position:absolute;inset:0;background:url('flap.png') center/100% 100% no-repeat;transform-origin:top;transition:transform 1s ease,opacity .45s .55s;z-index:4;backface-visibility:hidden}
+.envelope-body svg,.flap svg,.seal svg{display:none}
+.seal{position:absolute;z-index:5;width:16%;aspect-ratio:1;left:42%;top:46%;padding:0;background:url('seal.png') center/contain no-repeat;
+filter:drop-shadow(0 6px 8px #000a);transition:transform .3s,opacity .4s}
 .envelope-wrap:hover .seal{transform:scale(1.08)}
 .envelope-wrap.open{cursor:default}
 .envelope-wrap.open .flap{transform:rotateX(180deg);opacity:0}
@@ -156,9 +155,23 @@ body{background:#fff!important;color:#111}
   </button>
   <div class="countdown hidden" id="countdown" aria-live="polite"></div>
   <div class="envelope-wrap waiting" id="envelope">
-    <div class="envelope-body"></div>
-    <div class="flap"></div>
-    <button class="seal" id="open" aria-label="باز کردن پاکت"></button>
+    <!-- نقوش پاکت و مهر به صورت برداری و بدون تصویر ساخته شده‌اند. -->
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+      <defs>
+        <linearGradient id="orn-gold" x2="1" y2="1"><stop stop-color="#fff0a4"/><stop offset=".3" stop-color="#c38420"/><stop offset=".55" stop-color="#ffe193"/><stop offset="1" stop-color="#9a5e12"/></linearGradient>
+        <radialGradient id="orn-blue"><stop stop-color="#193e59"/><stop offset="1" stop-color="#061528"/></radialGradient>
+        <radialGradient id="orn-red"><stop stop-color="#f7b35a"/><stop offset=".48" stop-color="#ae372b"/><stop offset="1" stop-color="#661c25"/></radialGradient>
+        <pattern id="orn-tiles" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#ba8129"/><path d="M0 0h9v9H0zm9 9h9v9H9z" fill="#10243a"/><circle cx="4.5" cy="4.5" r="2" fill="#e5bc60"/><circle cx="13.5" cy="13.5" r="2" fill="#e5bc60"/></pattern>
+        <g id="orn-flower"><g fill="url(#orn-gold)" stroke="#8f5a1d" stroke-width=".8"><ellipse cy="-9" rx="4" ry="9"/><ellipse cy="-9" rx="4" ry="9" transform="rotate(60)"/><ellipse cy="-9" rx="4" ry="9" transform="rotate(120)"/><ellipse cy="-9" rx="4" ry="9" transform="rotate(180)"/><ellipse cy="-9" rx="4" ry="9" transform="rotate(240)"/><ellipse cy="-9" rx="4" ry="9" transform="rotate(300)"/></g><circle r="3.5" fill="#a86b23" stroke="#ffe09a"/></g>
+        <g id="orn-rose"><circle r="15" fill="url(#orn-red)" stroke="#e6b557" stroke-width="1.5"/><path d="M-12-3Q-6-15 2-10T12-2Q15 7 5 11T-10 7Q-15 1-5-5T7-5Q12 2 4 5T-5 3Q-8-2 0-4T4 1" fill="none" stroke="#e8ad61" stroke-width="1.4"/></g>
+        <g id="orn-sprig" fill="none" stroke="url(#orn-gold)" stroke-width="2"><path d="M0 0Q-8-60 28-120M0-28Q-25-62-49-70M5-55Q31-78 46-84M15-88Q-6-106-12-120"/><g fill="url(#orn-gold)" stroke="#b07927" stroke-width=".7"><path d="M-10-43q-22-3-23-19 19 1 23 19M-25-58q-18-1-20-15 16 1 20 15M7-60q1-18 20-24-1 16-20 24M18-92q1-16 16-22 0 15-16 22M0-103q-16-4-14-19 15 3 14 19"/></g><use href="#orn-rose" x="-49" y="-70"/><use href="#orn-flower" x="46" y="-84"/><use href="#orn-flower" x="28" y="-120"/></g>
+        <g id="orn-scroll" fill="none" stroke="url(#orn-gold)"><circle r="29" stroke-width="3"/><circle r="24"/><circle r="19" stroke-width="2"/><path d="M0-15C20-15 20 12 3 14-12 16-15-4-4-8 5-11 11-2 5 4 1 8-5 4-3 0" stroke-width="2"/></g>
+        <g id="orn-garden"><use href="#orn-sprig" transform="translate(300 295) scale(1.45)"/><use href="#orn-sprig" transform="translate(300 295) scale(-1.45 1.45)"/><use href="#orn-sprig" transform="translate(100 295) rotate(-25) scale(1.05)"/><use href="#orn-sprig" transform="translate(500 295) scale(-1 1) rotate(-25) scale(1.05)"/><use href="#orn-rose" x="300" y="135"/><use href="#orn-flower" x="300" y="85"/><use href="#orn-flower" x="250" y="210"/><use href="#orn-flower" x="350" y="210"/></g>
+      </defs>
+    </svg>
+    <div class="envelope-body" aria-hidden="true"><svg viewBox="0 0 600 310" preserveAspectRatio="none"><rect x="2" y="2" width="596" height="306" fill="url(#orn-blue)" stroke="url(#orn-gold)" stroke-width="4"/><rect x="8" y="8" width="584" height="294" fill="none" stroke="url(#orn-tiles)" stroke-width="12"/><path d="M300 20C274 53 226 38 223 98c-36 20-34 62-12 83-4 37 32 56 49 71l40 40 40-40c17-15 53-34 49-71 22-21 24-63-12-83-3-60-51-45-77-78Z" fill="none" stroke="url(#orn-gold)" stroke-width="5"/><use href="#orn-garden"/><use href="#orn-scroll" x="48" y="46"/><use href="#orn-scroll" x="552" y="46"/><use href="#orn-scroll" x="48" y="264"/><use href="#orn-scroll" x="552" y="264"/></svg></div>
+    <div class="flap" aria-hidden="true"><svg viewBox="0 0 600 310" preserveAspectRatio="none"><defs><clipPath id="orn-flap-clip"><path d="M4 4H596V80L300 300 4 80Z"/></clipPath></defs><path d="M4 4H596V80L300 300 4 80Z" fill="url(#orn-blue)" stroke="url(#orn-gold)" stroke-width="7"/><g clip-path="url(#orn-flap-clip)"><path d="M8 8H592V78L300 292 8 78Z" fill="none" stroke="url(#orn-tiles)" stroke-width="15"/><path d="M300 10C274 38 244 30 238 75c-30 17-23 50-10 65-3 30 39 57 72 117 33-60 75-87 72-117 13-15 20-48-10-65-6-45-36-37-62-65Z" fill="none" stroke="url(#orn-gold)" stroke-width="5"/><use href="#orn-garden" transform="translate(0 -18)"/><use href="#orn-scroll" x="58" y="40"/><use href="#orn-scroll" x="542" y="40"/><use href="#orn-scroll" x="300" y="260" transform="translate(150 130) scale(.5)"/></g><path d="M4 4H596V80L300 300 4 80Z" fill="none" stroke="url(#orn-gold)" stroke-width="4"/></svg></div>
+    <button class="seal" id="open" aria-label="باز کردن پاکت"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="url(#orn-gold)" stroke="#8d5918" stroke-width="3"/><circle cx="60" cy="60" r="49" fill="url(#orn-blue)" stroke="#f3ce77" stroke-width="3"/><circle cx="60" cy="60" r="43" fill="none" stroke="url(#orn-tiles)" stroke-width="5"/><g transform="translate(60 60)"><use href="#orn-flower" transform="translate(0 -31) scale(.55)"/><use href="#orn-flower" transform="translate(0 31) scale(.55)"/><use href="#orn-rose" transform="translate(-29 0) scale(.65)"/><use href="#orn-rose" transform="translate(29 0) scale(.65)"/><g fill="none" stroke="url(#orn-gold)" stroke-width="5"><ellipse cx="-10" cy="0" rx="19" ry="12" transform="rotate(-25 -10 0)"/><ellipse cx="10" cy="0" rx="19" ry="12" transform="rotate(25 10 0)"/></g></g></svg></button>
   </div>
 </section>
 
@@ -343,3 +356,4 @@ body{background:#fff!important;color:#111}
 </script>
 </body>
 </html>
+
