@@ -311,7 +311,6 @@ body{background:#fff!important;color:#111}
     }
     var target = new Date(CONFIG.dateISO);
     if (CONFIG.dateISO && !isNaN(target.getTime())) {
-      $('calendar').classList.remove('hidden');
       startCountdown(target);
     }
   }
