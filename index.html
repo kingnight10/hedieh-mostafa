@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061426">
+<title>شما نامه دارید</title>
+<style>
+*{box-sizing:border-box}
+:root{--gold:#e2ba65;--gold-deep:#a8792f;--ivory:#fff3d6;--navy:#071a32}
+body{margin:0;min-height:100vh;background:#061426;color:var(--ivory);
+font-family:'Vazirmatn','IRANSans','Segoe UI',Tahoma,Arial,sans-serif;
+-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{font:inherit}
+button{cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid #efbd54;outline-offset:4px}
+.backdrop{position:fixed;inset:0;z-index:-2;
+background:linear-gradient(90deg,rgba(3,15,30,.58),rgba(3,15,30,.36)),url('pic/2upYtA4Qe5rLOcmdjP4nJrCPN08-lxIu8wudTa-4mvDUKowCcg.png') center/cover no-repeat}
+.backdrop::after{content:'';position:absolute;inset:14px;border:1px solid #c6a45b44;border-radius:2px;pointer-events:none}
+.petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.petals i{position:absolute;top:-8vh;display:block;border-radius:50%;
+background:radial-gradient(circle,#fff5cf 0%,#ffd45d 48%,#c88b1f 100%);
+box-shadow:0 0 7px 2px #f5c44d99,0 0 16px 3px #e7a92c66;animation:drift linear infinite}
+@keyframes drift{
+0%{transform:translate3d(0,0,0) rotate(0);opacity:0}
+12%{opacity:.85}
+88%{opacity:.55}
+100%{transform:translate3d(7vw,118vh,0) rotate(240deg);opacity:0}}
+main{min-height:100vh;display:grid;place-items:center;padding:40px 20px}
+.scene{width:min(100%,1000px);text-align:center;animation:appear .7s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.countdown{display:flex;justify-content:center;gap:10px;margin:24px auto 0;flex-wrap:wrap}
+.countdown div{min-width:76px;padding:10px 14px;border:1px solid #c6a45b55;border-radius:6px;
+background:#0b1f38aa;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.countdown b{display:block;font-size:22px;color:#ffefc4;font-weight:600;line-height:1.4}
+.countdown span{font-size:11px;color:#c9b489;letter-spacing:1px}
+.heart-notice{position:relative;display:block;width:min(270px,70vw);aspect-ratio:280/250;
+margin:0 auto;padding:0;border:0;background:none;color:#fff3d6;filter:drop-shadow(0 16px 24px #0008)}
+.heart-notice svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+animation:heart-beat 2s ease-in-out infinite}
+.heart-notice span{position:absolute;inset:0;display:grid;place-content:center;margin-top:-2px;
+font-size:clamp(20px,3.4vw,27px);font-weight:700;line-height:1.75;
+text-shadow:0 2px 9px #400819,0 0 16px #40081988;pointer-events:none}
+@keyframes heart-beat{0%,100%{transform:scale(1)}12%{transform:scale(1.045)}24%{transform:scale(1)}36%{transform:scale(1.025)}}
+.envelope-wrap{position:relative;width:min(660px,86vw);aspect-ratio:1.93;margin:50px auto 22px;
+perspective:1400px;filter:drop-shadow(0 22px 34px #000a);cursor:pointer}
+.envelope-wrap.waiting{display:none}
+.envelope-wrap.reveal{animation:appear .7s ease both}
+.envelope-body{position:absolute;inset:0;background:url('pic/Ornate%20Sapphire%20Blue%20Golden%20Floral%20Panel.png') center/100% 100% no-repeat;z-index:3}
+.flap{position:absolute;inset:0;background:url('pic/Gilded%20Klimt-Inspired%20Floral%20Envelope%20Flap.png') center top/100% 100% no-repeat;
+transform-origin:top;transition:transform 1s ease,opacity .45s .55s;z-index:4;backface-visibility:hidden}
+.seal{position:absolute;z-index:5;width:16%;aspect-ratio:1;left:42%;top:46%;
+background:url('pic/Ornate%20Golden%20Wedding%20Seal.png') center/contain no-repeat;filter:drop-shadow(0 6px 8px #000a);
+transition:transform .3s,opacity .4s}
+.envelope-wrap:hover .seal{transform:scale(1.08)}
+.envelope-wrap.open{cursor:default}
+.envelope-wrap.open .flap{transform:rotateX(180deg);opacity:0}
+.envelope-wrap.open .seal{opacity:0;pointer-events:none}
+.invitation-preview{position:fixed;inset:0;z-index:10;display:grid;place-items:center;
+padding:16px;background:#03101de8;opacity:0;visibility:hidden;pointer-events:none;
+transition:opacity 1s ease,visibility 1s ease}
+.invitation-preview.show{opacity:1;visibility:visible}
+.invitation-preview img{display:block;width:min(88vw,460px);height:min(88vh,690px);
+object-fit:contain;border:1px solid #d9b357;border-radius:4px;
+box-shadow:0 18px 60px #000b;transform:scale(.97);transition:transform 1s ease}
+.invitation-preview.show img{transform:scale(1)}
+.gallery-screen{position:fixed;inset:0;z-index:4;display:grid;place-items:center;overflow:hidden;
+padding:24px 14px;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s ease}
+.gallery-screen.visible{opacity:1;visibility:visible}
+.gallery-screen::before{content:'';position:absolute;inset:-28px;z-index:0;
+background:url("pic/4.png") center/cover no-repeat;filter:blur(20px);transform:scale(1.08);opacity:.58}
+.gallery-screen::after{content:'';position:absolute;inset:0;z-index:1;
+background:linear-gradient(135deg,#061426c9,#041020bd 48%,#091629d9)}
+.gallery-shell{position:relative;z-index:2;width:min(100%,1120px);text-align:center}
+.gallery-stage{position:relative;width:100%;height:min(62vh,560px);min-height:300px}
+.gallery-ring{position:absolute;inset:0}
+.gallery-position{position:absolute;top:50%;width:clamp(190px,32vw,360px);aspect-ratio:16/10;
+opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-50%) scale(.72);
+transition:left .65s ease,transform .65s ease,opacity .45s ease,visibility .45s ease}
+.gallery-position.is-left{left:18%;opacity:.88;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%) scale(.84);z-index:1}
+.gallery-position.is-center{left:50%;opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%) scale(1.08);z-index:3}
+.gallery-position.is-right{left:82%;opacity:.88;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%) scale(.84);z-index:1}
+.gallery-photo{display:block;width:100%;height:100%;padding:6px;border:1px solid #e8c46c;
+border-radius:11px;background:#071326;box-shadow:0 16px 36px #000b,0 0 18px #dba83e55;
+position:relative;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease}
+.gallery-photo:hover,.gallery-photo:focus-visible{transform:scale(1.035);
+box-shadow:0 22px 46px #000c,0 0 25px #f1c45c88}
+.gallery-photo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:6px;
+filter:blur(4px);transform:scale(1.06)}
+.gallery-caption{position:absolute;inset:8%;display:grid;place-items:center;color:#ffe5a2;
+font-size:clamp(16px,2.2vw,28px);font-weight:700;text-shadow:0 2px 10px #071326;pointer-events:none}
+.gallery-controls{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:12px}
+.gallery-control{width:48px;height:48px;display:grid;place-items:center;border:1px solid #e2ba65aa;
+border-radius:50%;background:#071a32cc;color:#ffe5a2;font-size:27px;line-height:1;
+box-shadow:0 6px 18px #0007;transition:background .2s ease,transform .2s ease}
+.gallery-control:hover{background:#a8792f;transform:scale(1.07)}
+.photo-lightbox{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:22px;
+background:#020813ed;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease}
+.photo-lightbox.visible{opacity:1;visibility:visible}
+.photo-lightbox img{display:block;max-width:min(94vw,1500px);max-height:90vh;object-fit:contain;
+border:1px solid #d9b357;border-radius:5px;box-shadow:0 20px 60px #000c;filter:none}
+.lightbox-close{position:absolute;top:18px;right:20px;width:48px;height:48px;border:1px solid #e2ba65aa;
+border-radius:50%;background:#071a32;color:#ffe5a2;font-size:32px;line-height:1}
+.hidden{display:none!important}
+@media(max-width:650px){
+main{padding:26px 12px}
+.envelope-wrap{margin-top:38px}
+.countdown div{min-width:64px;padding:8px 10px}
+.countdown b{font-size:18px}
+.gallery-stage{height:48vh;min-height:250px}
+.gallery-position{width:clamp(145px,44vw,220px)}
+.gallery-position.is-left{left:18%;transform:translate(-50%,-50%) scale(.76)}
+.gallery-position.is-center{left:50%;transform:translate(-50%,-50%) scale(1.04)}
+.gallery-position.is-right{left:82%;transform:translate(-50%,-50%) scale(.76)}
+.gallery-photo{padding:4px}
+.gallery-controls{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+@media print{
+body{background:#fff!important;color:#111}
+.backdrop,.petals{display:none!important}
+}
+</style>
+</head>
+<body>
+<div class="backdrop"></div>
+<div class="petals" aria-hidden="true" id="petals"></div>
+<div class="invitation-preview hidden" id="invitation-preview" aria-hidden="true">
+  <img src="pic/MjgOoGsBnjs3XFYPGIoHkUGylpM-TwdO7upWQCWtaIN16kmdWw.png" alt="کارت دعوت عروسی">
+</div>
+<main>
+
+<section class="scene" id="intro">
+  <button class="heart-notice" id="heart-notice" type="button" aria-label="شما نامه دارید؛ نمایش پاکت">
+    <svg viewBox="0 0 280 250" aria-hidden="true">
+      <defs>
+        <linearGradient id="heart-fill" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#d34b57"/>
+          <stop offset=".55" stop-color="#98283b"/>
+          <stop offset="1" stop-color="#581226"/>
+        </linearGradient>
+        <linearGradient id="heart-gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff0b6"/>
+          <stop offset=".48" stop-color="#d7a747"/>
+          <stop offset="1" stop-color="#fff0b6"/>
+        </linearGradient>
+      </defs>
+      <path d="M140 225C117 203 35 148 35 91 35 48 67 28 99 37c17 5 32 19 41 38 9-19 24-33 41-38 32-9 64 11 64 54 0 57-82 112-105 134Z" fill="url(#heart-fill)" stroke="url(#heart-gold)" stroke-width="7"/>
+      <path d="M140 208C116 186 51 140 51 92c0-32 23-48 47-42 18 4 32 22 42 43 10-21 24-39 42-43 24-6 47 10 47 42 0 48-65 94-89 116Z" fill="none" stroke="#ffe9a455" stroke-width="2"/>
+    </svg>
+    <span>شما<br>نامه دارید</span>
+  </button>
+  <div class="countdown hidden" id="countdown" aria-live="polite"></div>
+  <div class="envelope-wrap waiting" id="envelope">
+    <div class="envelope-body"></div>
+    <div class="flap"></div>
+    <button class="seal" id="open" aria-label="باز کردن پاکت"></button>
+  </div>
+</section>
+
+<section class="gallery-screen visible" id="gallery-screen" aria-hidden="false" aria-label="گالری تصاویر">
+  <div class="gallery-shell">
+    <div class="gallery-stage" aria-label="سه تصویر محو؛ تصویر وسط بزرگ‌تر است">
+      <div class="gallery-ring" id="gallery-ring">
+        <div class="gallery-position is-left" data-index="0"><button class="gallery-photo" type="button" aria-label="بزرگ‌نمایی تصویر ۱"><img src="pic/4.png" alt="تصویر ۱"><span class="gallery-caption">از طرف دایی حمید</span></button></div>
+        <div class="gallery-position is-center" data-index="1"><button class="gallery-photo" type="button" aria-label="بزرگ‌نمایی تصویر ۲"><img src="pic/5.png" alt="تصویر ۲"><span class="gallery-caption">از طرف مستانه</span></button></div>
+        <div class="gallery-position is-right" data-index="2"><button class="gallery-photo" type="button" aria-label="بزرگ‌نمایی تصویر ۳"><img src="pic/1.png" alt="تصویر ۳"><span class="gallery-caption">از طرف مونا</span></button></div>
+        <div class="gallery-position" data-index="3"><button class="gallery-photo" type="button" aria-label="بزرگ‌نمایی تصویر ۴"><img src="pic/2.png" alt="تصویر ۴"><span class="gallery-caption">از طرف محمد حسین</span></button></div>
+        <div class="gallery-position" data-index="4"><button class="gallery-photo" type="button" aria-label="بزرگ‌نمایی تصویر ۵"><img src="pic/3.png" alt="تصویر ۵"><span class="gallery-caption"></span></button></div>
+      </div>
+    </div>
+    <div class="gallery-controls" aria-label="حرکت بین تصاویر">
+      <button class="gallery-control" id="gallery-prev" type="button" aria-label="تصویر قبلی">‹</button>
+      <button class="gallery-control" id="gallery-next" type="button" aria-label="تصویر بعدی">›</button>
+    </div>
+  </div>
+</section>
+
+</main>
+<div class="photo-lightbox hidden" id="photo-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="بستن تصویر">×</button>
+  <img id="lightbox-image" alt="تصویر بزرگ‌شده">
+</div>
+<script>
+(function () {
+  'use strict';
+
+  /* ====== اطلاعات کارت را همین‌جا وارد کنید ====== */
+  var CONFIG = {
+    bride: '',      // نام عروس
+    groom: '',      // نام داماد
+    dateISO: ''     // تاریخ و ساعت مراسم، نمونه: '2027-03-05T18:00:00+03:30'
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var faNum = function (n) { return new Intl.NumberFormat('fa-IR').format(n); };
+
+  var bride = (CONFIG.bride || '').trim();
+  var groom = (CONFIG.groom || '').trim();
+  var couple = bride && groom ? bride + ' و ' + groom : '';
+
+  function initHeader() {
+    if (couple) {
+      document.title = 'عروسی ' + bride + ' و ' + groom;
+    }
+    var target = new Date(CONFIG.dateISO);
+    if (CONFIG.dateISO && !isNaN(target.getTime())) {
+      $('calendar').classList.remove('hidden');
+      startCountdown(target);
+    }
+  }
+
+  function startCountdown(target) {
+    var box = $('countdown');
+    box.classList.remove('hidden');
+    function tick() {
+      var diff = target.getTime() - Date.now();
+      if (diff <= 0) {
+        box.innerHTML = '<div><b>✦</b><span>به سلامت باد</span></div>';
+        return;
+      }
+      var d = Math.floor(diff / 864e5);
+      var h = Math.floor(diff / 36e5) % 24;
+      var m = Math.floor(diff / 6e4) % 60;
+      var s = Math.floor(diff / 1e3) % 60;
+      box.innerHTML =
+        '<div><b>' + faNum(d) + '</b><span>روز</span></div>' +
+        '<div><b>' + faNum(h) + '</b><span>ساعت</span></div>' +
+        '<div><b>' + faNum(m) + '</b><span>دقیقه</span></div>' +
+        '<div><b>' + faNum(s) + '</b><span>ثانیه</span></div>';
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  function openEnvelope() {
+    var wrap = $('envelope');
+    if (wrap.classList.contains('open')) return;
+    wrap.classList.add('open');
+    setTimeout(function () {
+      var preview = $('invitation-preview');
+      preview.classList.remove('hidden');
+      requestAnimationFrame(function () { preview.classList.add('show'); });
+      setTimeout(function () { preview.classList.remove('show'); }, 2500);
+      setTimeout(function () {
+        preview.classList.add('hidden');
+        var gallery = $('gallery-screen');
+        gallery.classList.remove('hidden');
+        gallery.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(function () { gallery.classList.add('visible'); });
+      }, 3600);
+    }, 850);
+  }
+
+  var galleryCards = Array.prototype.slice.call(document.querySelectorAll('.gallery-position'));
+  var galleryCenter = 1;
+  function layoutGallery() {
+    var leftIndex = (galleryCenter - 1 + galleryCards.length) % galleryCards.length;
+    var rightIndex = (galleryCenter + 1) % galleryCards.length;
+    galleryCards.forEach(function (card, index) {
+      card.classList.remove('is-left', 'is-center', 'is-right');
+      if (index === galleryCenter) card.classList.add('is-center');
+      else if (index === leftIndex) card.classList.add('is-left');
+      else if (index === rightIndex) card.classList.add('is-right');
+    });
+  }
+  function turnGallery(direction) {
+    galleryCenter = (galleryCenter + direction + galleryCards.length) % galleryCards.length;
+    layoutGallery();
+  }
+  $('gallery-prev').addEventListener('click', function () { turnGallery(-1); });
+  $('gallery-next').addEventListener('click', function () { turnGallery(1); });
+
+  var lightbox = $('photo-lightbox');
+  function closeLightbox() {
+    lightbox.classList.remove('visible');
+    lightbox.setAttribute('aria-hidden', 'true');
+    setTimeout(function () { lightbox.classList.add('hidden'); }, 320);
+  }
+  document.querySelectorAll('.gallery-photo').forEach(function (button) {
+    button.addEventListener('click', function () {
+      $('lightbox-image').src = button.querySelector('img').src;
+      lightbox.classList.remove('hidden');
+      lightbox.setAttribute('aria-hidden', 'false');
+      requestAnimationFrame(function () { lightbox.classList.add('visible'); });
+      $('lightbox-close').focus({ preventScroll: true });
+    });
+  });
+  $('lightbox-close').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function (event) {
+    if (event.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox();
+  });
+
+  $('heart-notice').addEventListener('click', function () {
+    $('heart-notice').classList.add('hidden');
+    $('envelope').classList.remove('waiting');
+    $('envelope').classList.add('reveal');
+    $('open').focus({ preventScroll: true });
+  });
+  $('envelope').addEventListener('click', openEnvelope);
+  $('open').addEventListener('click', function (e) { e.stopPropagation(); openEnvelope(); });
+
+  for (var i = 0; i < 76; i++) {
+    var s = document.createElement('i');
+    var size = (Math.random() * 3.2 + 1.2).toFixed(1);
+    s.style.cssText =
+      'left:' + (Math.random() * 100).toFixed(2) + '%;' +
+      'width:' + size + 'px;height:' + size + 'px;' +
+      'animation-duration:' + (Math.random() * 9 + 8).toFixed(1) + 's;' +
+      'animation-delay:-' + (Math.random() * 16).toFixed(1) + 's;';
+    $('petals').appendChild(s);
+  }
+
+  initHeader();
+})();
+</script>
+</body>
+</html>
